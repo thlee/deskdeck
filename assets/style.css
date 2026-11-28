@@ -60,14 +60,34 @@
   background: #122024;
   color: #fff;
 }
-.reuse-photo img, .reuse-photo figcaption { grid-area: 1 / 1; }
-.reuse-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
+.reuse-frame, .reuse-photo figcaption { grid-area: 1 / 1; }
+.reuse-frame {
+  position: relative;
+  overflow: hidden;
   aspect-ratio: 5 / 2;
-  object-fit: cover;
-  object-position: 50% 52%;
+}
+.reuse-desk {
+  position: absolute;
+  top: 52%;
+  width: 100%;
+  transform: translateY(-52%);
+}
+.reuse-desk img { display: block; width: 100%; height: auto; }
+.reuse-desk:lang(ko) { --display-image: url("screens/deskdeck.ko.png"); }
+.reuse-desk:lang(en) { --display-image: url("screens/deskdeck.en.png"); }
+.reuse-desk:lang(ja) { --display-image: url("screens/deskdeck.ja.png"); }
+.reuse-desk:lang(zh-Hans) { --display-image: url("screens/deskdeck.zh-Hans.png"); }
+.reuse-desk::after {
+  content: "";
+  position: absolute;
+  /* Active LCD on the 1536 × 1024 photograph, inside the phone bezel. */
+  left: 50.58594%;
+  top: 31.05469%;
+  width: 37.36979%;
+  height: 35.64453%;
+  clip-path: polygon(0 0, 98.08% 0, 100% 100%, 0 100%);
+  background: #090c13 var(--display-image) center / 100% 100% no-repeat;
+  pointer-events: none;
 }
 .reuse-photo figcaption {
   z-index: 1;
@@ -88,7 +108,7 @@
   line-break: strict;
 }
 @media (max-width: 640px) {
-  .reuse-photo img { aspect-ratio: 3 / 2; }
+  .reuse-frame { aspect-ratio: 3 / 2; }
   .reuse-photo figcaption {
     grid-area: 2 / 1;
     width: 100%;
