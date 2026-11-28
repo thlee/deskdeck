@@ -55,10 +55,16 @@
   align-items: center;
   isolation: isolate;
   overflow: hidden;
-  margin: 0 0 24px;
+  margin: 0 0 8px;
   border-radius: var(--radius);
   background: #122024;
   color: #fff;
+}
+.reuse-photo-note {
+  margin: 0 0 24px;
+  font-size: .8125rem;
+  line-height: 1.5;
+  color: var(--muted);
 }
 .reuse-frame, .reuse-photo figcaption { grid-area: 1 / 1; }
 .reuse-frame {
